@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة التحكم | Void14490</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script>
+  if (localStorage.getItem("loggedIn") !== "true") {
+    window.location.href = "login.html";
+  }
+</script>
+
+<header>
+  <div class="logo">🧠 لوحة التحكم</div>
+  <nav>
+    <a href="index.html">الرئيسية</a>
+    <a href="#" onclick="logout()">تسجيل خروج</a>
+  </nav>
+</header>
+
+<section class="dashboard">
+  <h2>مرحبًا بك في لوحة التحكم 🌌</h2>
+
+  <div class="tools">
+    <div class="tool-card">
+      <h3>🤖 بوت المحادثة</h3>
+      <div id="chat-box"></div>
+      <input type="text" id="user-input" placeholder="اكتب رسالتك..." onkeypress="if(event.key==='Enter') sendMessage()">
+      <button onclick="sendMessage()">إرسال</button>
+    </div>
+
+    <div class="tool-card">
+      <h3>📝 توليد نصوص</h3>
+      <input type="text" id="textInput" placeholder="اكتب فكرة...">
+      <button onclick="generateText()">توليد</button>
+      <p id="generatedText"></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Void14490</p>
+</footer>
+
+<script>
+function logout(){
+  localStorage.removeItem("loggedIn");
+  window.location.href = "login.html";
+}
+
+function sendMessage() {
+  const box = document.getElementById('chat-box');
+  const input = document.getElementById('user-input');
+  const userMsg = input.value.trim();
+  if (userMsg === "") return;
+
+  box.innerHTML += `<div class="msg user">🧑 ${userMsg}</div>`;
+  input.value = "";
+
+  setTimeout(() => {
+    let reply = "🤖 لم أفهم رسالتك بعد 😅";
+    if (userMsg.includes("مرحبا") || userMsg.includes("ازيك")) reply = "🤖 أهلاً! كيف يمكنني مساعدتك؟";
+    if (userMsg.includes("اسمك")) reply = "🤖 اسمي VoidBot 🌌";
+
+    box.innerHTML += `<div class="msg bot">${reply}</div>`;
+    box.scrollTop = box.scrollHeight;
+  }, 500);
+}
+
+function generateText() {
+  const idea = document.getElementById('textInput').value;
+  const output = document.getElementById('generatedText');
+  if (idea.trim() === "") {
+    output.textContent = "⚠️ أدخل فكرة أولاً.";
+    return;
+  }
+  output.textContent = `🤖 نص مبدئي مستوحى من "${idea}" ... (يمكن تطويرها لاحقًا باستخدام API).`;
+}
+</script>
+</body>
+</html>
